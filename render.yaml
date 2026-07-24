@@ -12,10 +12,8 @@ services:
       - key: PYTHON_VERSION
         value: "3.11.0"
 
-  - type: web
+  - type: static
     name: ai-fitness-maker-frontend
-    env: static
-    plan: free
     staticPublishPath: .
     headers:
       - path: /*
