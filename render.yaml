@@ -1,0 +1,29 @@
+services:
+  # ── Backend API (FastAPI) ──────────────────────────────
+  - type: web
+    name: ai-fitness-maker-api
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: MONGO_URI
+        sync: false          # Set this manually in Render dashboard
+      - key: PYTHON_VERSION
+        value: "3.11.0"
+    healthCheckPath: /
+
+  # ── Frontend (Static HTML) ─────────────────────────────
+  - type: web
+    name: ai-fitness-maker-frontend
+    env: static
+    plan: free
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /ai_fitness_maker.html
